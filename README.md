@@ -77,7 +77,7 @@ A tiny, tired priest sits in the sidebar and reacts to what the app is doing. Ev
     </td>
     <td width="50%" valign="top">
       <h3>Nothing in the background</h3>
-      No helper, no login item, no schedule, no network. It scans when you open it and removes when you confirm.
+      No helper, no login item, no schedule, and Exorcist itself makes no network requests. It scans when you open it and removes when you confirm.
     </td>
   </tr>
   <tr>
@@ -230,7 +230,7 @@ Exorcist deletes real files, so it is built to refuse more than it allows.
 - **Only what the scan found.** It can remove only items from the latest scan, and never a hidden one. Anything else is refused: "Not found. Refresh and try again."
 - **Commands run directly.** Every command is its own program with its own arguments, never run through a shell, exactly as the confirm dialog shows it.
 - **Nothing in the background.** It scans when you open it or click Refresh, and removes only when you confirm. No helper, no login item, no schedule. Quitting is refused while a removal runs, so nothing stops halfway.
-- **No network, nothing collected.** No account, no analytics, no update checks. It never connects to the internet; what it finds stays on your Mac.
+- **No network requests of its own, nothing collected.** No account, no analytics, no update checks. Exorcist never connects to the internet itself; the tools it runs for you (such as `brew uninstall`) may. What it finds stays on your Mac.
 
 The one permission it may ask for is to control **Finder**: apps owned by the system (some App Store apps) and items on other volumes are moved to the Trash through Finder, one path at a time.
 
@@ -265,7 +265,7 @@ For **Unused images**, install ripgrep: `brew install ripgrep`. Everything else 
 ### Prerequisites
 
 - macOS 14 or later
-- Xcode, or the Command Line Tools (`xcode-select --install`), with Swift 5.10 or later
+- Xcode with Swift 5.10 or later (the priest's view uses SwiftUI's `@State`, whose macro plugin ships with Xcode)
 
 ### Set up
 
