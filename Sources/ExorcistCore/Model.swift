@@ -111,10 +111,11 @@ public struct RemovalResult: Sendable, Equatable {
 }
 
 public enum SettingsError: Error, Equatable, LocalizedError {
-    case folderMissing, folderTooBroad
+    case folderMissing, folderTooBroad, folderRequired
     public var errorDescription: String? {
         switch self {
         case .folderMissing: "That folder doesn't exist."
+        case .folderRequired: "The projects folder can't be cleared. Choose another one instead."
         case .folderTooBroad: "That folder is too broad to use as a projects folder."
         }
     }

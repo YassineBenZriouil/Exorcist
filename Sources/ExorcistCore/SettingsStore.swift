@@ -32,10 +32,12 @@ struct SettingsStore: Sendable {
     static func clamp(_ mb: Double) -> Int { mb.isFinite ? Int(max(0, min(100_000, mb))) : 1 }
 
     /// Validates and writes. The projects folder is only checked and written when it changed, so
-    /// hiding an item still works after the folder was moved. "" leaves the saved folder as it is.
+    /// hiding an item still works after the folder was moved. Clearing a saved folder is refused:
+    /// ~/.cleanpc_config is shared with the old clean script, which needs a folder.
     func save(_ new: Settings) throws -> Settings {
         let current = load()
         let folder = new.projectsDirectory.trimmingCharacters(in: .whitespacesAndNewlines)
+        if folder.isEmpty && !current.projectsDirectory.isEmpty { throw SettingsError.folderRequired }
         if !folder.isEmpty && folder != current.projectsDirectory {
             var path = folder
             if path == "~" { path = env.home } else if path.hasPrefix("~/") { path = FS.join(env.home, String(path.dropFirst(2))) }

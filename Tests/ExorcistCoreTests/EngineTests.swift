@@ -383,7 +383,7 @@ final class Locked<T>: @unchecked Sendable {
         let raw = try JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: env.settingsFile))) as! [String: Any]
         #expect(Set(raw.keys) == ["never_touch", "leftover_min_mb", "hidden"])
         #expect(try String(contentsOfFile: env.projectsConfig, encoding: .utf8) == projects + "\n")
-        #expect(try store.save(Settings(leftoverMinimumMB: -4)).leftoverMinimumMB == 0)
+        #expect(try store.save(Settings(projectsDirectory: projects, leftoverMinimumMB: -4)).leftoverMinimumMB == 0)
     }
 
     @Test func tildeIsExpandedAgainstHome() throws {
@@ -400,6 +400,12 @@ final class Locked<T>: @unchecked Sendable {
         #expect(throws: SettingsError.folderTooBroad) { try store.save(Settings(projectsDirectory: "/")) }
         #expect(throws: SettingsError.folderTooBroad) { try store.save(Settings(projectsDirectory: "/APPLICATIONS")) }
         #expect(!FS.lexists(env.projectsConfig))
+        // Nothing set yet: an empty folder is fine. Once set, it can't be cleared.
+        #expect(try store.save(Settings(projectsDirectory: "")).projectsDirectory == "")
+        t.dir("home/Code")
+        _ = try store.save(Settings(projectsDirectory: t.url("home/Code")))
+        #expect(throws: SettingsError.folderRequired) { try store.save(Settings(projectsDirectory: "  ")) }
+        #expect(try store.load().projectsDirectory == t.url("home/Code"))
     }
 
     @Test func unchangedMissingFolderStillSaves() throws {

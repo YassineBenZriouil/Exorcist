@@ -32,6 +32,10 @@ public enum SelfCheck {
         check(!engine.isSafe("\(home)/Library/Developer"), "folders holding a protected folder are allowed")
         check(engine.isSafe("\(home)/Library/Caches/foo"), "an ordinary cache path is refused")
         check(results.values.allSatisfy { $0.allSatisfy { !$0.source.label.isEmpty && $0.size >= 0 } }, "an item has no source or size")
+        // Every listed path must pass the removal check, or a row would list but refuse on Remove.
+        for item in results.values.joined() {
+            for path in item.paths where !engine.isSafe(path) { failures.append("listed but unsafe: \(path)") }
+        }
         // Calculator is never listed (part of macOS), so removing it must be refused without touching it.
         let calculator = "app:/System/Applications/Calculator.app"
         if await engine.isListed(calculator) {
