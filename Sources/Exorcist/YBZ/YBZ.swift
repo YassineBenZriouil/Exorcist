@@ -225,7 +225,7 @@ extension View {
 }
 
 /// Hover lives in an object: SwiftUI's `@State` is a macro in current SDKs, and its plugin ships
-/// only with Xcode, so this package uses no `@State` anywhere.
+/// only with Xcode, so the app's views avoid it (PriestView is the one exception).
 final class YBZHover: ObservableObject {
     @Published var isHovering = false
 }
