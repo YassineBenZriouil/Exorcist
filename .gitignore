@@ -1,3 +1,8 @@
-apps/macos/build/
-__pycache__/
 .DS_Store
+__pycache__/
+.build/
+build/
+dist/
+apps/macos/build/
+*.xcodeproj/xcuserdata/
+.swiftpm/
