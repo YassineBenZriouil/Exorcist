@@ -90,7 +90,7 @@ The app and the engine are written against `Model.swift`: `GroupKey` (`installed
 - One primary button per context; everything else ghost. Presses only dim, never scale. No shadows or glows.
 - State changes take 300 ms at most (`YBZ.Timing`), with Reduce Motion respected (`YBZ.Timing.reduced`).
 - Two to five short options use `YBZSegmentedPicker`, never `.pickerStyle(.segmented)`.
-- No `@State` in app views: SwiftUI's `@State` is a macro in current SDKs and its plugin ships only with Xcode, so the app uses `ObservableObject`: `@ObservedObject` for the model, `@StateObject` + `YBZHover` for hover, `@Binding` and `@FocusState` where needed. **The exception is `Priest/PriestView.swift`**, which keeps its animation state (`shown`, `from`, `changedAt`, `onScreen`) in `@State`; it builds here because Xcode is installed. The comment in `YBZ.swift` saying the package uses no `@State` anywhere is not true for that file.
+- No `@State` in app views: SwiftUI's `@State` is a macro in current SDKs and its plugin ships only with Xcode, so the app uses `ObservableObject`: `@ObservedObject` for the model, `@StateObject` + `YBZHover` for hover, `@Binding` and `@FocusState` where needed. **The exception is `Priest/PriestView.swift`**, which keeps its animation state (`shown`, `from`, `changedAt`, `onScreen`) in `@State`; it builds here because Xcode is installed.
 - Voice: dry, deadpan, short, exorcism vocabulary; sentence case, no emoji, no exclamation marks, British spelling, " · " between facts. The confirm dialog is always literal (the exact commands and paths, monospaced and selectable, in the order they run); no jokes in any list.
 
 ## App icon
